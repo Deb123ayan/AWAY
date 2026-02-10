@@ -1,0 +1,112 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme - Dark, adventurous aesthetic
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   */
+  :root {
+    /* Dark mode - Luxury red aesthetic */
+    --background: 210 15% 5%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 20% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 20% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 210 15% 5%;
+
+    --secondary: 0 88% 56%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 15% 25%;
+    --muted-foreground: 210 10% 65%;
+
+    --accent: 0 88% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 30% 18%;
+    --input: 0 30% 16%;
+    --ring: 0 88% 56%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 210 15% 5%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 210 15% 5%;
+    --sidebar-accent: 0 88% 56%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 30% 18%;
+    --sidebar-ring: 0 88% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl font-bold tracking-tight;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-md font-semibold transition-all hover:bg-primary/90 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-accent text-accent-foreground px-6 py-3 rounded-md font-semibold transition-all hover:bg-accent/90 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-6 py-3 rounded-md font-semibold transition-all hover:bg-primary/10 active:scale-95;
+  }
+}
+
+@layer utilities {
+  .mask-linear-fade {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}
